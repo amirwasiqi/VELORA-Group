@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+logs/
+.DS_Store
+coverage/
+.first-login-records/
+backend/first-login-records/
+*.zip
+.idea/
+.vscode/
+*.swp
