@@ -245,6 +245,67 @@ async function seed() {
     }
     console.log('Internal sample projects + tasks + milestones seeded');
 
+    // Departments
+    await client.query(`
+      INSERT INTO departments (organization_id, name, code)
+      VALUES 
+        ($1, 'Operations', 'OPS'),
+        ($1, 'Finance', 'FIN'),
+        ($1, 'Human Resources', 'HR'),
+        ($1, 'Field Operations', 'FIELD')
+      ON CONFLICT DO NOTHING
+    `, [orgId]);
+    console.log('Departments seeded');
+
+    // Sample employees
+    await client.query(`
+      INSERT INTO employees (organization_id, user_id, employee_number, first_name, last_name, email, position_title, employment_type, hire_date, status, pay_type, pay_rate)
+      VALUES 
+        ($1, $2, 'EMP-001', 'System', 'Administrator', 'admin@veloragroup.com', 'Platform Administrator', 'full_time', '2024-01-15', 'active', 'salary', 120000),
+        ($1, NULL, 'EMP-002', 'Maria', 'Gonzalez', 'maria.g@veloragroup.com', 'Site Supervisor', 'full_time', '2024-03-01', 'active', 'hourly', 38.50),
+        ($1, NULL, 'EMP-003', 'James', 'Okoye', 'james.o@veloragroup.com', 'Project Engineer', 'full_time', '2024-06-10', 'active', 'salary', 95000)
+      ON CONFLICT DO NOTHING
+    `, [orgId, adminId]);
+    console.log('Employees seeded');
+
+    const firstProj = await client.query(`SELECT id FROM projects WHERE organization_id = $1 LIMIT 1`, [orgId]);
+    const projectId = firstProj.rows[0]?.id || null;
+
+    await client.query(`
+      INSERT INTO invoices (organization_id, project_id, invoice_number, client_name, client_email, status, issue_date, due_date, subtotal, tax_amount, total, amount_paid, billing_method, created_by)
+      VALUES 
+        ($1, $2, 'INV-2026-001', 'Bayview Development LLC', 'billing@bayview.example', 'sent', CURRENT_DATE - 10, CURRENT_DATE + 20, 85000, 5950, 90950, 0, 'progress', $3),
+        ($1, $2, 'INV-2026-002', 'Harbor Holdings', 'ap@harbor.example', 'paid', CURRENT_DATE - 40, CURRENT_DATE - 10, 42000, 2940, 44940, 44940, 'milestone', $3)
+      ON CONFLICT DO NOTHING
+    `, [orgId, projectId, adminId]);
+
+    await client.query(`
+      INSERT INTO expenses (organization_id, project_id, category, description, amount, expense_date, status, submitted_by)
+      VALUES 
+        ($1, $2, 'Materials', 'Concrete delivery - Phase 1', 12500, CURRENT_DATE - 5, 'approved', $3),
+        ($1, $2, 'Equipment', 'Excavator rental - 1 week', 3800, CURRENT_DATE - 3, 'pending', $3)
+      ON CONFLICT DO NOTHING
+    `, [orgId, projectId, adminId]);
+
+    if (projectId) {
+      await client.query(`
+        INSERT INTO project_budgets (project_id, category, budgeted_amount, actual_amount)
+        VALUES 
+          ($1, 'Labor', 450000, 125000),
+          ($1, 'Materials', 320000, 98000),
+          ($1, 'Equipment', 85000, 22000),
+          ($1, 'Subcontractors', 210000, 45000)
+        ON CONFLICT (project_id, category) DO NOTHING
+      `, [projectId]);
+    }
+
+    await client.query(`
+      INSERT INTO subcontractors (organization_id, company_name, contact_name, email, phone, status, trades)
+      VALUES ($1, 'Precision Electrical LLC', 'Carlos Mendez', 'carlos@precisionelec.example', '+1 305 555 0199', 'active', ARRAY['electrical'])
+      ON CONFLICT DO NOTHING
+    `, [orgId]);
+
+    console.log('Finance + HR sample data seeded');
     console.log('Seed completed successfully');
   } catch (err) {
     console.error('Seed failed:', err.message);

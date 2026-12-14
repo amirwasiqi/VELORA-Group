@@ -63,30 +63,15 @@ export default function Navbar() {
             }}
           >
             <Box
+              component="img"
+              src="/logo.png"
+              alt="VELORA Group"
               sx={{
-                width: 40,
-                height: 40,
-                borderRadius: 1.5,
-                background: 'linear-gradient(135deg, #2d374d 0%, #475b82 100%)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                fontWeight: 800,
-                fontSize: 18,
-                letterSpacing: '-0.02em',
+                height: 42,
+                width: 'auto',
+                display: 'block',
               }}
-            >
-              V
-            </Box>
-            <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
-              <Box sx={{ fontWeight: 700, fontSize: 18, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
-                VELORA Group
-              </Box>
-              <Box sx={{ fontSize: 11, color: 'text.secondary', letterSpacing: '0.04em' }}>
-                CONSTRUCTION
-              </Box>
-            </Box>
+            />
           </Box>
 
           {!isMobile && (

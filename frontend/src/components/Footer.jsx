@@ -43,24 +43,15 @@ export default function Footer() {
           <Grid item xs={12} md={4}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
               <Box
+                component="img"
+                src="/logo.png"
+                alt="VELORA Group"
                 sx={{
-                  width: 36,
                   height: 36,
-                  borderRadius: 1,
-                  background: 'linear-gradient(135deg, #c9a227 0%, #e0bc4a 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#1e2535',
-                  fontWeight: 800,
-                  fontSize: 16,
+                  width: 'auto',
+                  filter: 'brightness(0) invert(1)',
                 }}
-              >
-                V
-              </Box>
-              <Typography variant="h6" sx={{ color: '#fff', fontWeight: 700 }}>
-                VELORA Group
-              </Typography>
+              />
             </Box>
             <Typography variant="body2" sx={{ mb: 2, maxWidth: 280, lineHeight: 1.7 }}>
               Premier construction company headquartered in Florida, delivering residential,

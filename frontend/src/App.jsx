@@ -10,6 +10,8 @@ import LegalPage from './pages/LegalPage';
 import PlaceholderPage from './pages/PlaceholderPage';
 import Login from './pages/auth/Login';
 import ProjectsApp from './pages/app/ProjectsApp';
+import FinanceApp from './pages/app/FinanceApp';
+import HrApp from './pages/app/HrApp';
 
 export default function App() {
   return (
@@ -33,6 +35,8 @@ export default function App() {
         <Route path="cookies" element={<LegalPage type="cookies" />} />
         <Route path="login" element={<Login />} />
         <Route path="app/projects" element={<ProjectsApp />} />
+        <Route path="app/finance" element={<FinanceApp />} />
+        <Route path="app/hr" element={<HrApp />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

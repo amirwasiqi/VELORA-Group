@@ -11,6 +11,8 @@ import healthRoutes from './routes/health.js';
 import websiteRoutes from './modules/website/routes.js';
 import authRoutes from './modules/auth/routes.js';
 import projectRoutes from './modules/projects/routes.js';
+import financeRoutes from './modules/finance/routes.js';
+import hrRoutes from './modules/hr/routes.js';
 
 const app = express();
 
@@ -50,6 +52,8 @@ app.use(`${config.apiPrefix}/health`, healthRoutes);
 app.use(`${config.apiPrefix}/website`, websiteRoutes);
 app.use(`${config.apiPrefix}/auth`, authRoutes);
 app.use(`${config.apiPrefix}/projects`, projectRoutes);
+app.use(`${config.apiPrefix}/finance`, financeRoutes);
+app.use(`${config.apiPrefix}/hr`, hrRoutes);
 
 // Root
 app.get('/', (req, res) => {
