@@ -8,6 +8,8 @@ import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 import LegalPage from './pages/LegalPage';
 import PlaceholderPage from './pages/PlaceholderPage';
+import Login from './pages/auth/Login';
+import ProjectsApp from './pages/app/ProjectsApp';
 
 export default function App() {
   return (
@@ -29,6 +31,8 @@ export default function App() {
         <Route path="privacy" element={<LegalPage type="privacy" />} />
         <Route path="terms" element={<LegalPage type="terms" />} />
         <Route path="cookies" element={<LegalPage type="cookies" />} />
+        <Route path="login" element={<Login />} />
+        <Route path="app/projects" element={<ProjectsApp />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

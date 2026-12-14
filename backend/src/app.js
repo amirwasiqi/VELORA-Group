@@ -9,6 +9,8 @@ import { globalLimiter } from './middleware/rateLimiter.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import healthRoutes from './routes/health.js';
 import websiteRoutes from './modules/website/routes.js';
+import authRoutes from './modules/auth/routes.js';
+import projectRoutes from './modules/projects/routes.js';
 
 const app = express();
 
@@ -46,6 +48,8 @@ app.use(globalLimiter);
 // API routes
 app.use(`${config.apiPrefix}/health`, healthRoutes);
 app.use(`${config.apiPrefix}/website`, websiteRoutes);
+app.use(`${config.apiPrefix}/auth`, authRoutes);
+app.use(`${config.apiPrefix}/projects`, projectRoutes);
 
 // Root
 app.get('/', (req, res) => {

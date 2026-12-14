@@ -58,8 +58,14 @@ export default function Projects() {
             {result.data.map((p) => (
               <Grid item xs={12} sm={6} md={4} key={p.slug}>
                 <Card component={RouterLink} to={`/projects/${p.slug}`} sx={{ height: '100%', textDecoration: 'none', '&:hover': { boxShadow: 6 } }}>
-                  <Box sx={{ height: 160, background: 'linear-gradient(135deg, #3a4a6a, #2d374d)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.4)' }}>
-                    Project Image
+                  <Box sx={{ height: 180, background: 'linear-gradient(135deg, #3a4a6a, #2d374d)', overflow: 'hidden' }}>
+                    {p.cover_image ? (
+                      <img src={p.cover_image} alt={p.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} loading="lazy" />
+                    ) : (
+                      <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.4)' }}>
+                        Project Image
+                      </Box>
+                    )}
                   </Box>
                   <CardContent>
                     <Chip label={p.category} size="small" sx={{ mb: 1, textTransform: 'capitalize' }} />

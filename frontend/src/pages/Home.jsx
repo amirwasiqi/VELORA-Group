@@ -282,19 +282,22 @@ export default function Home() {
                     >
                       <Box
                         sx={{
-                          height: 180,
+                          height: 200,
                           background: 'linear-gradient(135deg, #3a4a6a 0%, #2d374d 100%)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          color: 'rgba(255,255,255,0.4)',
-                          fontSize: 14,
+                          overflow: 'hidden',
                         }}
                       >
                         {project.cover_image ? (
-                          <img src={project.cover_image} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                          <img
+                            src={project.cover_image}
+                            alt={project.title}
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                            loading="lazy"
+                          />
                         ) : (
-                          'Project Image'
+                          <Box sx={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.4)', fontSize: 14 }}>
+                            Project Image
+                          </Box>
                         )}
                       </Box>
                       <CardContent>
